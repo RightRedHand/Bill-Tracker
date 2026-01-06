@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  
+  /* Chart colors mapped */
+  --color-chart-1: var(--income);
+  --color-chart-2: var(--expense);
+  --color-chart-3: var(--primary);
+  --color-chart-4: var(--secondary);
+  --color-chart-5: var(--accent);
+  
+  --font-display: "Archivo", sans-serif;
+  --font-body: "Public Sans", sans-serif;
+  
+  --shadow-brutal: 4px 4px 0px 0px var(--foreground);
+  --shadow-brutal-sm: 2px 2px 0px 0px var(--foreground);
+  --shadow-brutal-lg: 8px 8px 0px 0px var(--foreground);
+}
+
+:root {
+  --radius: 0.5rem;
+  
+  /* Neo-Brutalist Light Mode (Default) */
+  --background: oklch(0.96 0.01 80); /* Off-white #f4f3f0 */
+  --foreground: oklch(0.15 0 0); /* Black #1a1a1a */
+  
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  
+  --primary: oklch(0.15 0 0); /* Black */
+  --primary-foreground: oklch(1 0 0); /* White */
+  
+  --secondary: oklch(0.92 0 0); /* Light Grey */
+  --secondary-foreground: oklch(0.15 0 0);
+  
+  --muted: oklch(0.92 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  
+  --accent: oklch(0.85 0.15 60); /* Soft Orange */
+  --accent-foreground: oklch(0.15 0 0);
+  
+  --destructive: oklch(0.65 0.22 25); /* Red */
+  --destructive-foreground: oklch(1 0 0);
+  
+  --border: oklch(0.15 0 0); /* Black borders everywhere */
+  --input: oklch(1 0 0);
+  --ring: oklch(0.15 0 0);
+  
+  /* Custom Colors */
+  --income: oklch(0.78 0.18 150); /* Mint Green #00e08f approx */
+  --expense: oklch(0.68 0.22 25); /* Hot Coral #ff5e5e approx */
+}
+
+.dark {
+  /* Neo-Brutalist Dark Mode */
+  --background: oklch(0.15 0 0);
+  --foreground: oklch(0.98 0 0);
+  
+  --card: oklch(0.20 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  
+  --popover: oklch(0.20 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  
+  --primary: oklch(0.98 0 0); /* White */
+  --primary-foreground: oklch(0.15 0 0); /* Black */
+  
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.70 0 0);
+  
+  --accent: oklch(0.85 0.15 60);
+  --accent-foreground: oklch(0.15 0 0);
+  
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  
+  --border: oklch(0.98 0 0); /* White borders */
+  --input: oklch(0.20 0 0);
+  --ring: oklch(0.98 0 0);
+
+  --income: oklch(0.78 0.18 150);
+  --expense: oklch(0.68 0.22 25);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-black tracking-tight;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    @apply border-2 border-border bg-card shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm transition-all duration-200;
+  }
+  .brutal-btn {
+    @apply border-2 border-border shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 font-bold uppercase tracking-wider;
+  }
+  .brutal-input {
+    @apply border-2 border-border shadow-brutal-sm focus:shadow-brutal transition-all duration-200;
+  }
+}
